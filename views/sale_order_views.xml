@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Formulario: botón junto al nativo "Crear factura" -->
+    <record id="view_order_form_inherit_update_prices" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.update.prices</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <button id="create_invoice" position="after">
+                <button id="create_invoice_update_prices"
+                    name="%(action_view_sale_make_invoice_update_prices)d"
+                    string="Crear factura (precios actualizados)"
+                    type="action" class="btn-secondary" data-hotkey="w"
+                    invisible="invoice_status != 'to invoice'"/>
+            </button>
+        </field>
+    </record>
+
+    <!-- Vista lista base: botón en la cabecera.
+         Las vistas primary que heredan de sale_order_tree (view_order_tree,
+         view_quotation_tree, etc.) incorporan este botón automáticamente. -->
+    <record id="sale_order_tree_inherit_update_prices" model="ir.ui.view">
+        <field name="name">sale.order.list.inherit.update.prices</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="%(action_view_sale_make_invoice_update_prices)d"
+                        type="action"
+                        string="Crear facturas (precios actualizados)"
+                        class="btn-secondary"/>
+            </header>
+        </field>
+    </record>
+
+</odoo>

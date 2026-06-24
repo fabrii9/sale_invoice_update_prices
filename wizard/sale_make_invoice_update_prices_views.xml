@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_make_invoice_update_prices" model="ir.ui.view">
+        <field name="name">sale.make.invoice.update.prices.form</field>
+        <field name="model">sale.make.invoice.update.prices</field>
+        <field name="arch" type="xml">
+            <form string="Crear facturas con precios actualizados">
+                <group>
+                    <field name="sale_order_ids" invisible="1"/>
+                    <field name="deduct_down_payments"/>
+                </group>
+                <footer>
+                    <button name="create_invoices" type="object"
+                        string="Crear borrador" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_sale_make_invoice_update_prices" model="ir.actions.act_window">
+        <field name="name">Crear facturas (precios actualizados)</field>
+        <field name="res_model">sale.make.invoice.update.prices</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>
