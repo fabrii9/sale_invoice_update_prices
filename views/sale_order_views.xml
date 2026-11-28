@@ -12,6 +12,7 @@
                     name="%(action_view_sale_make_invoice_update_prices)d"
                     string="Crear factura (precios actualizados)"
                     type="action" class="btn-secondary" data-hotkey="w"
+                    groups="sale_invoice_update_prices.group_invoice_update_prices"
                     invisible="invoice_status != 'to invoice'"/>
             </button>
         </field>
@@ -29,7 +30,8 @@
                 <button name="%(action_view_sale_make_invoice_update_prices)d"
                         type="action"
                         string="Crear facturas (precios actualizados)"
-                        class="btn-secondary"/>
+                        class="btn-secondary"
+                        groups="sale_invoice_update_prices.group_invoice_update_prices"/>
             </header>
         </field>
     </record>

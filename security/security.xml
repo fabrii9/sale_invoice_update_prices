@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quién ve "Crear factura (precios actualizados)". Arranca sin usuarios: se habilita
+         por persona con el check de la pestaña Permisos del usuario. Va en la categoría
+         Técnico para que no aparezca dos veces en la ficha del usuario. -->
+    <record id="group_invoice_update_prices" model="res.groups">
+        <field name="name">Crear factura con precios actualizados</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+</odoo>
